@@ -76,3 +76,4 @@ jobs:
         with:
           name: app-jar
           path: ${{ inputs.working-directory }}/target/*.jar
+
