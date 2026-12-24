@@ -47,12 +47,6 @@ jobs:
           cache: maven
       - name: Run tests with coverage
         run: ./mvnw test org.jacoco:jacoco-maven-plugin:report org.jacoco:jacoco-maven-plugin:check
-      - name: Upload coverage report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: jacoco-report
-          path: ${{ inputs.working-directory }}/target/site/jacoco
 
   build:
     needs: test
@@ -71,9 +65,3 @@ jobs:
           cache: maven
       - name: Build jar (simulare build)
         run: ./mvnw package -DskipTests
-      - name: Upload jar artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-jar
-          path: ${{ inputs.working-directory }}/target/*.jar
-

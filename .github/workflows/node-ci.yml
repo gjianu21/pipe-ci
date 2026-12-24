@@ -47,12 +47,6 @@ jobs:
         run: npm ci
       - name: Run tests with coverage
         run: npm run test:coverage
-      - name: Upload coverage report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: vitest-coverage
-          path: ${{ inputs.working-directory }}/coverage
 
   build:
     needs: test
@@ -71,8 +65,3 @@ jobs:
         run: npm ci
       - name: Build (simulare build)
         run: npm run build
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: ${{ inputs.working-directory }}/dist
